@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyWidget());
+  runApp(MyWidget());
 }
 
 class MyWidget extends StatefulWidget {
-  const MyWidget({super.key});
-
   @override
   State<MyWidget> createState() => _MyWidgetState();
 }
 
 class _MyWidgetState extends State<MyWidget> {
   int compteur = 0;
+  double degre = 0;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -21,17 +21,22 @@ class _MyWidgetState extends State<MyWidget> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("la valeur du compteur est : $compteur"),
+              /// ----- Bloc compteur -----
+              Text(
+                "La valeur du compteur est : $compteur",
+                style: TextStyle(fontSize: 20),
+              ),
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   IconButton(
                     onPressed: () {
                       setState(() {
-                        compteur++;
+                        compteur--;
                       });
                     },
-                    icon: Icon(Icons.add),
+                    icon: Icon(Icons.remove),
                   ),
                   IconButton(
                     onPressed: () {
@@ -44,13 +49,29 @@ class _MyWidgetState extends State<MyWidget> {
                   IconButton(
                     onPressed: () {
                       setState(() {
-                        compteur--;
+                        compteur++;
                       });
                     },
-                    icon: Icon(Icons.remove),
+                    icon: Icon(Icons.add),
                   ),
                 ],
               ),
+
+              /// ----- Bloc slider -----
+              Text("Merci de choisir le degré de rotation"),
+
+              Slider(
+                value: degre,
+                min: 0,
+                max: 360,
+                onChanged: (value) {
+                  setState(() {
+                    degre = value;
+                  });
+                },
+              ),
+
+              Text("Le degré choisi est ${degre.toStringAsFixed(0)}"),
             ],
           ),
         ),
